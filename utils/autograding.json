@@ -1,0 +1,22 @@
+{
+  "tests": [
+    {
+      "name": "Build",
+      "setup": "cmake -S . -B build && cmake --build build",
+      "run": "echo Build OK",
+      "input": "",
+      "output": "Build OK",
+      "comparison": "exact",
+      "timeout": 600
+    },
+    {
+      "name": "Run and check output format",
+      "setup": "cmake -S . -B build && cmake --build build",
+      "run": "cd build && ./hpc_ai_fusion",
+      "input": "",
+      "output": "PDE time:",
+      "comparison": "contains",
+      "timeout": 600
+    }
+  ]
+}
